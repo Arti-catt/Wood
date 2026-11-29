@@ -547,7 +547,7 @@ void ConnectionCreator(ListData *lipstik, FILE *graph_file) // TODO: idea: 2 pic
     ssize_t index = 0;
     for (size_t i = 0; i < lipstik->size && LIST[index].next != 0; i++) {
         if (index != LIST[LIST[index].next].prev)
-            fprintf(graph_file, "\tnode%zd->node%zd\t[color = \"red\", penwidth = 3];\n", index, LIST[index].next);
+            fprintf(graph_file, "\tnode%zd->node%zd\t[color = \"red\", penwidth = 5];\n", index, LIST[index].next);
         else
             fprintf(graph_file, "\tnode%zd->node%zd\t[color = lime];\n", index, LIST[index].next);
             // fclose(graph_file);

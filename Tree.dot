@@ -1,35 +1,81 @@
 digraph G {
-	size="18,14";
-	graph [nodesep = 1.0];
-	bgcolor = "black";
-	rankdir = TB;
-	node [shape = Mrecord, color = darkred, style = filled, fillcolor = pink];
-	edge [color = "green", penwidth = 2];
+	bgcolor = "transparent";
+	node [shape = Mrecord, color = darkred, style = filled, fillcolor = darkorange];
+	edge [penwidth = 2];
 
-	node0x625d62057490 [label = "{{10} | {0x625d62057490} | {left | 0x625d62058ac0} | {right | 0x625d62058af0} | {parent | (nil)} | {root_dist | 0}}"];
-	{rank = 0; node0x625d62057490;}
-	node0x625d62058ac0 [label = "{{10} | {0x625d62057490} | {left | (nil)} | {right | (nil)} | {parent | 0x625d62057490} | {root_dist | 0}}"];
-	{rank = 0; node0x625d62058ac0;}
-	node0x625d62057490 -> node0x625d62058ac0;
-	node1 [style = invis];
-	{rank = 0; node1;}
-	node0x625d62057490 -> node1 [color = "transparent"];
-	node2 [style = invis];
-	{rank = 0; node2;}
-	node0x625d62057490 -> node2 [color = "transparent"];
-	node0x625d62058af0 [label = "{{10} | {0x625d62057490} | {left | 0x625d62058b20} | {right | 0x625d62058b50} | {parent | 0x625d62057490} | {root_dist | 0}}"];
-	{rank = 0; node0x625d62058af0;}
-	node0x625d62057490 -> node0x625d62058af0;
-	node0x625d62058b20 [label = "{{30} | {0x625d62058af0} | {left | (nil)} | {right | (nil)} | {parent | 0x625d62058af0} | {root_dist | 0}}"];
-	{rank = 0; node0x625d62058b20;}
-	node0x625d62058af0 -> node0x625d62058b20;
-	node3 [style = invis];
-	{rank = 0; node3;}
-	node0x625d62058af0 -> node3 [color = "transparent"];
-	node4 [style = invis];
-	{rank = 0; node4;}
-	node0x625d62058af0 -> node4 [color = "transparent"];
-	node0x625d62058b50 [label = "{{40} | {0x625d62058af0} | {left | (nil)} | {right | (nil)} | {parent | 0x625d62058af0} | {root_dist | 0}}"];
-	{rank = 0; node0x625d62058b50;}
-	node0x625d62058af0 -> node0x625d62058b50;
+	node_0x6206578c96d0 [label = "{{Zhivotnoe?} | {yes | no}}"];
+	{rank = 0; node_0x6206578c96d0;}
+
+	node_0x6206578c9720 [label = "{{S harakterom?} | {yes | no}}"];
+	{rank = 1; node_0x6206578c9720;}
+	node_0x6206578c96d0 -> node_0x6206578c9720 [color = green];
+
+	n_1 [style = invis];
+	{rank = 1; n_1;}
+	node_0x6206578c96d0 -> n_1 ;
+
+	node_0x6206578c9770 [label = "{{Poltorashka?} | {(nil) | (nil)}}"];
+	{rank = 2; node_0x6206578c9770;}
+	node_0x6206578c9720 -> node_0x6206578c9770 [color = green];
+
+	n_2 [style = invis];
+	{rank = 2; n_2;}
+	node_0x6206578c9720 -> n_2 ;
+
+	node_0x6206578c97c0 [label = "{{Letaet?} | {yes | no}}"];
+	{rank = 2; node_0x6206578c97c0;}
+	node_0x6206578c9720 -> node_0x6206578c97c0 [color = red];
+
+	node_0x6206578c9810 [label = "{{Muxa?} | {(nil) | (nil)}}"];
+	{rank = 3; node_0x6206578c9810;}
+	node_0x6206578c97c0 -> node_0x6206578c9810 [color = green];
+
+	n_3 [style = invis];
+	{rank = 3; n_3;}
+	node_0x6206578c97c0 -> n_3 ;
+
+	node_0x6206578c9860 [label = "{{Tarakan?} | {(nil) | (nil)}}"];
+	{rank = 3; node_0x6206578c9860;}
+	node_0x6206578c97c0 -> node_0x6206578c9860 [color = red];
+
+	node_0x6206578c98b0 [label = "{{Women?} | {yes | no}}"];
+	{rank = 1; node_0x6206578c98b0;}
+	node_0x6206578c96d0 -> node_0x6206578c98b0 [color = red];
+
+	node_0x6206578c9900 [label = "{{Prepodaet matan?} | {yes | no}}"];
+	{rank = 2; node_0x6206578c9900;}
+	node_0x6206578c98b0 -> node_0x6206578c9900 [color = green];
+
+	n_4 [style = invis];
+	{rank = 2; n_4;}
+	node_0x6206578c98b0 -> n_4 ;
+
+	node_0x6206578c9950 [label = "{{Znamka?} | {(nil) | (nil)}}"];
+	{rank = 3; node_0x6206578c9950;}
+	node_0x6206578c9900 -> node_0x6206578c9950 [color = green];
+
+	n_5 [style = invis];
+	{rank = 3; n_5;}
+	node_0x6206578c9900 -> n_5 ;
+
+	node_0x6206578c99a0 [label = "{{Podlipskaya?} | {(nil) | (nil)}}"];
+	{rank = 3; node_0x6206578c99a0;}
+	node_0x6206578c9900 -> node_0x6206578c99a0 [color = red];
+
+	node_0x6206578c99f0 [label = "{{Fachit na ekzax?} | {yes | no}}"];
+	{rank = 2; node_0x6206578c99f0;}
+	node_0x6206578c98b0 -> node_0x6206578c99f0 [color = red];
+
+	node_0x6206578c9a40 [label = "{{Ymnov?} | {(nil) | (nil)}}"];
+	{rank = 3; node_0x6206578c9a40;}
+	node_0x6206578c99f0 -> node_0x6206578c9a40 [color = green];
+
+	n_6 [style = invis];
+	{rank = 3; n_6;}
+	node_0x6206578c99f0 -> n_6 ;
+
+	node_0x6206578c9a90 [label = "{{Ovchosik?} | {(nil) | (nil)}}"];
+	{rank = 3; node_0x6206578c9a90;}
+	node_0x6206578c99f0 -> node_0x6206578c9a90 [color = red];
+
 }
