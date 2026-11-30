@@ -11,9 +11,6 @@ Tree_node_t *NodeFromAnswer(Tree_node_t *node, const char *answer);
 void AkinatorsVerdict(Forest *tree, Tree_node_t *current_node, char *answer);
 void ConnectNewBranch(Forest *tree, Tree_node_t *current_node, const char *answer, const char *second_answer);
 
-void DumpTNT();     // TODO:
-void TreeVerify();  // TODO:
-
 int main()
 {
     Forest tree = {};
@@ -32,11 +29,6 @@ int main()
     // TreePrint(&tree, tree.root);
     TreeDestroy(&tree);
     return 0;
-}
-
-void Akinator()
-{
-
 }
 
 void AkinatorQuest(Forest *tree, Tree_node_t *current_node)

@@ -1,10 +1,86 @@
+// #define TREE_DEBUG
 #include "Tree.h"
 
 typedef char *elem_t;
 
+#define NUMBER_ERRORS 7
+
+enum Errors {
+    NON_ERR          =   0b0000000000,
+    NON_CONNECT      =   0b0000000001,
+    INCORRECT_VALUE  =   0b0000000010,
+    FATAL_ERR        =   0b0000000100,
+    SYSTEM_ERR       =   0b0000001000,
+    INCORRECT_DIST   =   0b0000010000,
+    INIT_ERR         =   0b0000100000,
+};
+
+#define TREE_VERIFY(mode)                                                               \
+    if (TreeVerify(tree, mode LOCAL_ARGS) != NON_ERR) {                                 \
+        fprintf(stderr, "Function: %s, file: %s:%d\nVERIFICATION %sERROR%s\n",          \
+            __FUNCTION__, __FILE__, __LINE__, RED, RES);                                \
+        return;                                                                         \
+    }
+
 FILE *dump_file = fopen(DUMP_FILE, "wa");
 
+int TreeVerify(Forest *tree, int mode LOCAL_PARS)
+{
+    GONDON(tree)
+        
+    if (tree->root == NULL)
+        tree->err += INIT_ERR;
 
+    RecVerify(tree, tree->root);
+
+    #ifdef TREE_DEBUG
+        Dump(tree, tree->root, mode, function, file, line);
+    #else
+        ErrorShredder(tree);
+    #endif
+    return tree->err;
+}
+
+void RecVerify(Forest *tree, Tree_node_t *node)
+{
+    GONDON(tree)
+
+    if (node->value == NULL && (tree->err & INCORRECT_VALUE) == 0)
+        tree->err += INCORRECT_VALUE;
+
+    if (node->left) {
+        if (node->left->parent != node)
+            tree->err += NON_CONNECT;
+        RecVerify(tree, node->left);
+    }
+    if (node->right) {
+        if (node->right->parent != node)
+            tree->err += NON_CONNECT;
+        RecVerify(tree, node->right);
+    }
+}
+
+void ErrorShredder(Forest *tree)
+{
+    GONDON(tree)
+
+    if (tree->err == NON_ERR) {
+        #ifdef TREE_DEBUG
+            fprintf(dump_file, "<span style=\"color: lime;\">%s</span>\n", tree->err_list[0].message);
+        #endif
+        return;
+    }
+    for (int i = 0; i < NUMBER_ERRORS; i++) {
+        if (tree->err & tree->err_list[i].number) {
+            #ifdef TREE_DEBUG
+                fprintf(dump_file, "<span style=\"color: red;\">%s</span>\n", tree->err_list[i].message);
+            #else
+                fprintf(stderr, "%s%s%s\n", RED, tree->err_list[i].message, RES);
+            #endif
+        }
+    }
+    return;
+}
 
 void TreeInit(Forest *tree, const char *value)
 {
@@ -12,6 +88,7 @@ void TreeInit(Forest *tree, const char *value)
 
     tree->root = NewTNT();
     tree->root->value = strdup(value);
+    tree->err_list = StructsErrCreator();
 
     CommandsCreator(tree);
 }
@@ -29,8 +106,12 @@ void LinkLeft(Forest *tree, Tree_node_t *parent, const char *value)
     GONDON(tree)
     GONDON(parent)
     GONDON(value)
+    if (tree->err)
+        return;
 
+    TREE_VERIFY(BEFORE)
     Link(parent, value, LEFT);
+    TREE_VERIFY(AFTER)
 }
 
 void LinkRight(Forest *tree, Tree_node_t *parent, const char *value)
@@ -38,8 +119,11 @@ void LinkRight(Forest *tree, Tree_node_t *parent, const char *value)
     GONDON(tree)
     GONDON(parent)
     GONDON(value)
-
+    if (tree->err)
+        return;
+    TREE_VERIFY(BEFORE)
     Link(parent, value, RIGHT);
+    TREE_VERIFY(AFTER)
 }
 
 void Link(Tree_node_t *parent, const char *value, int mode)
@@ -84,9 +168,13 @@ void TreePrint(Forest *tree, const Tree_node_t *node, FILE *file_out)
 {
     GONDON(tree)
     GONDON(node)
+    if (tree->err)
+        return;
 
+    TREE_VERIFY(BEFORE)
     TreeRecPrint(tree, node, file_out);
     fprintf(file_out, "\n");
+    TREE_VERIFY(AFTER)
 }
 
 void TreeRecPrint(Forest *tree, const Tree_node_t *node, FILE *file_out)
@@ -111,9 +199,12 @@ void TreeRecPrint(Forest *tree, const Tree_node_t *node, FILE *file_out)
 void TreeDestroy(Forest *tree)
 {
     GONDON(tree)
-    // Dump(tree, tree->root, BASE LOCAL_ARGS);
-    DeleteTNT(tree, tree->root);
+    if (tree->err)
+        return;
 
+    TREE_VERIFY(BEFORE)
+    
+    DeleteTNT(tree, tree->root);
     memset(tree, 0, sizeof(Forest));
     tree = NULL;
     fclose(dump_file);
@@ -157,6 +248,20 @@ void SkipSymbols(FILE *read_file)
         symbol = fgetc(read_file);
 }
 
+ErrMessages *StructsErrCreator()
+{
+    static ErrMessages err_list[NUMBER_ERRORS] = {
+        {NON_ERR,         "Errcode = 0, non errors in program"       },
+        {NON_CONNECT,     "Incorrect connection between nodes"       },
+        {INCORRECT_VALUE, "Incorrect value in the node"              },
+        {FATAL_ERR,       "Exotic error like problem in switch"      },
+        {SYSTEM_ERR,      "Function system worked incorrect"         },
+        {INCORRECT_DIST,  "Incorrect distance between root and node" },
+        {INIT_ERR,        "Error in the root node"                   },
+    };
+    return err_list;
+}
+
 ////////////////////////////////////////////////////////////////////////////
 
 void Dump(Forest *tree, Tree_node_t *node, int mode LOCAL_PARS)     // Work with HTML file
@@ -174,8 +279,9 @@ void Dump(Forest *tree, Tree_node_t *node, int mode LOCAL_PARS)     // Work with
         file, line, function
     );
     DumpState(mode);
+    ErrorShredder(tree);
     DumpPicture(tree, node);
-    // ErrorShredder(node);
+
     fprintf(dump_file,
         "\n"
         "<span style=\"font-weight: bold;\">__GRAPHIC_DUMP__</span>\n"

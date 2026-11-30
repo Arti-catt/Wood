@@ -36,6 +36,11 @@ enum Parametres {
     BASE   = 2,
 };
 
+struct ErrMessages {
+    int number;
+    const char *message;
+};
+
 struct Tree_node_t {
     elem_t       value;
     Tree_node_t *left;
@@ -47,20 +52,28 @@ struct Tree_node_t {
 struct Forest {
     Tree_node_t *root;
 
+    ErrMessages *err_list;
+    int err;
+
     size_t count_pict;
     char   command[_len_command_];
     char   picture_name[_len_command_];
-    int    err;
 };
 
 
 void TreeInit(Forest *tree, const char *value);
+ErrMessages *StructsErrCreator();
+
 Tree_node_t *NewTNT();
 void LinkRight(Forest *tree, Tree_node_t *parent, const char *value);
 void LinkLeft(Forest *tree, Tree_node_t *parent, const char *value);
 void Link(Tree_node_t *parent, const char *value, int mode);
 void DeleteTNT(Forest *tree, Tree_node_t *node);
 void TreeDestroy(Forest *tree);
+
+int TreeVerify(Forest *tree, int mode LOCAL_PARS);
+void RecVerify(Forest *tree, Tree_node_t *node);
+void ErrorShredder(Forest *tree);
 
 void TreePrint(Forest *tree, const Tree_node_t *node, FILE *file_out);
 void TreeRecPrint(Forest *tree, const Tree_node_t *node, FILE *file_out);
