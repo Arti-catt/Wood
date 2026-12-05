@@ -1,11 +1,15 @@
 #define TREE_DEBUG
 #include "Tree.h"
+#include "Stack.h"
 
 typedef char *elem_t;
 
 const char *tree_file_name = "in.txt";
 
 void Akinator();
+void AkinatorDefinition(Forest *tree);
+void TreeSearch(Forest *tree, Tree_node_t *node, Stack_t *stk, const char *name, bool *finded);
+
 void AkinatorQuest(Forest *tree, Tree_node_t *current_node);
 Tree_node_t *NodeFromAnswer(Tree_node_t *node, const char *answer);
 void AkinatorsVerdict(Forest *tree, Tree_node_t *current_node, char *answer);
@@ -22,13 +26,68 @@ int main()
 
     fclose(read_file);
 
-    AkinatorQuest(&tree, tree.root);
+    // AkinatorQuest(&tree, tree.root);
+    AkinatorDefinition(&tree);
+
     Dump(&tree, tree.root, BASE LOCAL_ARGS);
-    // LinkRight(&tree, tree.root, "zizn zanesla evo na 3 bukvi after 11 class?");
 
     // TreePrint(&tree, tree.root);
     TreeDestroy(&tree);
     return 0;
+}
+
+void AkinatorDefinition(Forest *tree)
+{
+    GONDON(tree)
+
+    Stack_t stk = {};
+    StackInit(&stk, 100);
+    char *name = (char *) calloc(_word_len_, sizeof(char));
+    GONDON(name)
+
+    printf("Enter a name of the character:\n");
+    scanf("%[^\n]", name);
+    getc(stdin);
+
+    bool finded = false;
+    TreeSearch(tree, tree->root, &stk, name, &finded);
+    if (finded) {
+        printf("There are parametres of your character:\n");
+        while (stk.size > 0) {
+            printf("%s\n", StackPop(&stk));
+        }
+    }
+    else
+        printf("This character is undefined\n");
+    StackDestroy(&stk);
+}
+
+void TreeSearch(Forest *tree, Tree_node_t *node, Stack_t *stk, const char *name, bool *finded)
+{
+    GONDON(tree)
+    GONDON(stk)
+    if (*finded)
+        return;
+    if (node == NULL)
+        return;
+
+    // if (node->parent == NULL)
+        // ;
+    // else if (node->parent->left == node)
+        // StackPush(stk, "");
+    // else
+        // StackPush(stk, "Ne ");
+    if (strcmp(node->value, name) == 0) {
+        *finded = true;
+        return;
+    }
+    StackPush(stk, node->value);
+    TreeSearch(tree, node->left, stk, name, finded);
+    if (!(*finded)) {
+        StackPop(stk);
+        // StackPop(stk);
+    }
+    TreeSearch(tree, node->right, stk, name, finded);
 }
 
 void AkinatorQuest(Forest *tree, Tree_node_t *current_node)
@@ -39,7 +98,7 @@ void AkinatorQuest(Forest *tree, Tree_node_t *current_node)
     static char *answer = (char *) calloc(_word_len_, sizeof(char));
     GONDON(answer)
 
-    printf("%s\n", current_node->value);
+    printf("%s?\n", current_node->value);
     scanf("%s", answer);
     getc(stdin);    // Skip \n in the end of the string
 
@@ -75,11 +134,9 @@ void AkinatorsVerdict(Forest *tree, Tree_node_t *current_node, char *answer)
 
     char second_answer[_word_len_] = "";
 
-    printf("Chem %s otlichaetsa ot %s\n", answer, current_node->value);
+    printf("Chem %s otlichaetsa ot %s?\n", answer, current_node->value);
     scanf("%[^\n]", second_answer);
     getc(stdin);
-    strncat(answer, "?", 2);
-    strncat(second_answer, "?", 2);
 
     ConnectNewBranch(tree, current_node, answer, second_answer);
     WritePreorder(tree);

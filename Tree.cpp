@@ -356,7 +356,7 @@ void NodesCreator(Forest *tree, Tree_node_t *node, FILE *graph_file, size_t *ind
     //     fprintf(graph_file, "\t{rank = %zd; node_%p;}\n\n", node->root_dist, node);
     // }
     if (*index == 0) {
-        fprintf(graph_file, "\tnode_%p [label = \"{{%s} | {%s | %s}}\"];\n",
+        fprintf(graph_file, "\tnode_%p [label = \"{{%s?} | {%s | %s}}\"];\n",
                 node, node->value, (node->left) ? "yes" : "(nil)", (node->right) ? "no" : "(nil)");
         fprintf(graph_file, "\t{rank = %zd; node_%p;}\n\n", node->root_dist, node);
     }
@@ -379,7 +379,7 @@ void CreateLeftNode(Forest *tree, Tree_node_t *node, FILE *graph_file, size_t *i
     GONDON(index)
 
     fprintf(graph_file,
-        "\tnode_%p [label = \"{{%s} | {%s | %s}}\"];\n"
+        "\tnode_%p [label = \"{{%s?} | {%s | %s}}\"];\n"
         "\t{rank = %zd; node_%p;}\n"
         "\tnode_%p -> node_%p [color = green];\n\n",
         node->left, node->left->value, (node->left->left) ? "yes" : "(nil)", (node->left->right) ? "no" : "(nil)",
@@ -411,7 +411,7 @@ void CreateRightNode(Forest *tree, Tree_node_t *node, FILE *graph_file, size_t *
     }
 
     fprintf(graph_file,
-        "\tnode_%p [label = \"{{%s} | {%s | %s}}\"];\n"
+        "\tnode_%p [label = \"{{%s?} | {%s | %s}}\"];\n"
         "\t{rank = %zd; node_%p;}\n"
         "\tnode_%p -> node_%p [color = red];\n\n",
         node->right, node->right->value, (node->right->left) ? "yes" : "(nil)", (node->right->right) ? "no" : "(nil)",

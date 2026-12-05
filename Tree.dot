@@ -3,79 +3,79 @@ digraph G {
 	node [shape = Mrecord, color = darkred, style = filled, fillcolor = darkorange];
 	edge [penwidth = 2];
 
-	node_0x648275e486d0 [label = "{{Zhivotnoe?} | {yes | no}}"];
-	{rank = 0; node_0x648275e486d0;}
+	node_0x575d11f0b6d0 [label = "{{Zhivotnoe?} | {yes | no}}"];
+	{rank = 0; node_0x575d11f0b6d0;}
 
-	node_0x648275e48720 [label = "{{S harakterom?} | {yes | no}}"];
-	{rank = 1; node_0x648275e48720;}
-	node_0x648275e486d0 -> node_0x648275e48720 [color = green];
+	node_0x575d11f0b720 [label = "{{S harakterom?} | {yes | no}}"];
+	{rank = 1; node_0x575d11f0b720;}
+	node_0x575d11f0b6d0 -> node_0x575d11f0b720 [color = green];
 
 	n_1 [style = invis];
 	{rank = 1; n_1;}
-	node_0x648275e486d0 -> n_1 ;
+	node_0x575d11f0b6d0 -> n_1 ;
 
-	node_0x648275e48770 [label = "{{Poltorashka?} | {(nil) | (nil)}}"];
-	{rank = 2; node_0x648275e48770;}
-	node_0x648275e48720 -> node_0x648275e48770 [color = green];
+	node_0x575d11f0b770 [label = "{{Poltorashka?} | {(nil) | (nil)}}"];
+	{rank = 2; node_0x575d11f0b770;}
+	node_0x575d11f0b720 -> node_0x575d11f0b770 [color = green];
 
 	n_2 [style = invis];
 	{rank = 2; n_2;}
-	node_0x648275e48720 -> n_2 ;
+	node_0x575d11f0b720 -> n_2 ;
 
-	node_0x648275e487c0 [label = "{{Letaet?} | {yes | no}}"];
-	{rank = 2; node_0x648275e487c0;}
-	node_0x648275e48720 -> node_0x648275e487c0 [color = red];
+	node_0x575d11f0b7c0 [label = "{{Letaet?} | {yes | no}}"];
+	{rank = 2; node_0x575d11f0b7c0;}
+	node_0x575d11f0b720 -> node_0x575d11f0b7c0 [color = red];
 
-	node_0x648275e48810 [label = "{{Muxa?} | {(nil) | (nil)}}"];
-	{rank = 3; node_0x648275e48810;}
-	node_0x648275e487c0 -> node_0x648275e48810 [color = green];
+	node_0x575d11f0b810 [label = "{{Muxa?} | {(nil) | (nil)}}"];
+	{rank = 3; node_0x575d11f0b810;}
+	node_0x575d11f0b7c0 -> node_0x575d11f0b810 [color = green];
 
 	n_3 [style = invis];
 	{rank = 3; n_3;}
-	node_0x648275e487c0 -> n_3 ;
+	node_0x575d11f0b7c0 -> n_3 ;
 
-	node_0x648275e48860 [label = "{{Tarakan?} | {(nil) | (nil)}}"];
-	{rank = 3; node_0x648275e48860;}
-	node_0x648275e487c0 -> node_0x648275e48860 [color = red];
+	node_0x575d11f0b860 [label = "{{Tarakan?} | {(nil) | (nil)}}"];
+	{rank = 3; node_0x575d11f0b860;}
+	node_0x575d11f0b7c0 -> node_0x575d11f0b860 [color = red];
 
-	node_0x648275e488b0 [label = "{{Women?} | {yes | no}}"];
-	{rank = 1; node_0x648275e488b0;}
-	node_0x648275e486d0 -> node_0x648275e488b0 [color = red];
+	node_0x575d11f0b8b0 [label = "{{Women?} | {yes | no}}"];
+	{rank = 1; node_0x575d11f0b8b0;}
+	node_0x575d11f0b6d0 -> node_0x575d11f0b8b0 [color = red];
 
-	node_0x648275e48900 [label = "{{Prepodaet matan?} | {yes | no}}"];
-	{rank = 2; node_0x648275e48900;}
-	node_0x648275e488b0 -> node_0x648275e48900 [color = green];
+	node_0x575d11f0b900 [label = "{{Prepodaet matan?} | {yes | no}}"];
+	{rank = 2; node_0x575d11f0b900;}
+	node_0x575d11f0b8b0 -> node_0x575d11f0b900 [color = green];
 
 	n_4 [style = invis];
 	{rank = 2; n_4;}
-	node_0x648275e488b0 -> n_4 ;
+	node_0x575d11f0b8b0 -> n_4 ;
 
-	node_0x648275e48950 [label = "{{Znamka?} | {(nil) | (nil)}}"];
-	{rank = 3; node_0x648275e48950;}
-	node_0x648275e48900 -> node_0x648275e48950 [color = green];
+	node_0x575d11f0b950 [label = "{{Znamka?} | {(nil) | (nil)}}"];
+	{rank = 3; node_0x575d11f0b950;}
+	node_0x575d11f0b900 -> node_0x575d11f0b950 [color = green];
 
 	n_5 [style = invis];
 	{rank = 3; n_5;}
-	node_0x648275e48900 -> n_5 ;
+	node_0x575d11f0b900 -> n_5 ;
 
-	node_0x648275e489a0 [label = "{{Podlipskaya?} | {(nil) | (nil)}}"];
-	{rank = 3; node_0x648275e489a0;}
-	node_0x648275e48900 -> node_0x648275e489a0 [color = red];
+	node_0x575d11f0b9a0 [label = "{{Podlipskaya?} | {(nil) | (nil)}}"];
+	{rank = 3; node_0x575d11f0b9a0;}
+	node_0x575d11f0b900 -> node_0x575d11f0b9a0 [color = red];
 
-	node_0x648275e489f0 [label = "{{Fachit na ekzax?} | {yes | no}}"];
-	{rank = 2; node_0x648275e489f0;}
-	node_0x648275e488b0 -> node_0x648275e489f0 [color = red];
+	node_0x575d11f0b9f0 [label = "{{Fachit na ekzax?} | {yes | no}}"];
+	{rank = 2; node_0x575d11f0b9f0;}
+	node_0x575d11f0b8b0 -> node_0x575d11f0b9f0 [color = red];
 
-	node_0x648275e48a40 [label = "{{Ymnov?} | {(nil) | (nil)}}"];
-	{rank = 3; node_0x648275e48a40;}
-	node_0x648275e489f0 -> node_0x648275e48a40 [color = green];
+	node_0x575d11f0ba40 [label = "{{Ymnov?} | {(nil) | (nil)}}"];
+	{rank = 3; node_0x575d11f0ba40;}
+	node_0x575d11f0b9f0 -> node_0x575d11f0ba40 [color = green];
 
 	n_6 [style = invis];
 	{rank = 3; n_6;}
-	node_0x648275e489f0 -> n_6 ;
+	node_0x575d11f0b9f0 -> n_6 ;
 
-	node_0x648275e48a90 [label = "{{Ovchosik?} | {(nil) | (nil)}}"];
-	{rank = 3; node_0x648275e48a90;}
-	node_0x648275e489f0 -> node_0x648275e48a90 [color = red];
+	node_0x575d11f0ba90 [label = "{{Ovchosik?} | {(nil) | (nil)}}"];
+	{rank = 3; node_0x575d11f0ba90;}
+	node_0x575d11f0b9f0 -> node_0x575d11f0ba90 [color = red];
 
 }
