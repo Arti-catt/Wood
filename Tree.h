@@ -43,6 +43,7 @@ struct ErrMessages {
 
 struct Tree_node_t {
     elem_t       value;
+    unsigned long hash;
     Tree_node_t *left;
     Tree_node_t *right;
     Tree_node_t *parent;
@@ -51,6 +52,7 @@ struct Tree_node_t {
 
 struct Forest {
     Tree_node_t *root;
+    ssize_t      depth;
 
     ErrMessages *err_list;
     int err;
@@ -60,6 +62,7 @@ struct Forest {
     char   picture_name[_len_command_];
 };
 
+unsigned long CalcHash_djb(const char *word);
 
 void TreeInit(Forest *tree, const char *value);
 ErrMessages *StructsErrCreator();
@@ -67,7 +70,7 @@ ErrMessages *StructsErrCreator();
 Tree_node_t *NewTNT();
 void LinkRight(Forest *tree, Tree_node_t *parent, const char *value);
 void LinkLeft(Forest *tree, Tree_node_t *parent, const char *value);
-void Link(Tree_node_t *parent, const char *value, int mode);
+void Link(Forest *tree, Tree_node_t *parent, const char *value, int mode);
 void DeleteTNT(Forest *tree, Tree_node_t *node);
 void TreeDestroy(Forest *tree);
 

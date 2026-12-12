@@ -24,6 +24,18 @@ enum Errors {
 
 FILE *dump_file = fopen(DUMP_FILE, "wa");
 
+unsigned long CalcHash_djb(const char *word)
+{
+    if (word == NULL)
+        return 0;
+    unsigned long hash = 5381;
+
+    while (*word != '\0') {
+        hash = ((hash << 5) + hash) + *(word++);
+    }
+    return hash;
+}
+
 int TreeVerify(Forest *tree, int mode LOCAL_PARS)
 {
     GONDON(tree)
@@ -88,6 +100,7 @@ void TreeInit(Forest *tree, const char *value)
 
     tree->root = NewTNT();
     tree->root->value = strdup(value);
+    tree->root->hash = CalcHash_djb(tree->root->value);
     tree->err_list = StructsErrCreator();
 
     CommandsCreator(tree);
@@ -110,7 +123,7 @@ void LinkLeft(Forest *tree, Tree_node_t *parent, const char *value)
         return;
 
     TREE_VERIFY(BEFORE)
-    Link(parent, value, LEFT);
+    Link(tree, parent, value, LEFT);
     TREE_VERIFY(AFTER)
 }
 
@@ -122,11 +135,11 @@ void LinkRight(Forest *tree, Tree_node_t *parent, const char *value)
     if (tree->err)
         return;
     TREE_VERIFY(BEFORE)
-    Link(parent, value, RIGHT);
+    Link(tree, parent, value, RIGHT);
     TREE_VERIFY(AFTER)
 }
 
-void Link(Tree_node_t *parent, const char *value, int mode)
+void Link(Forest *tree, Tree_node_t *parent, const char *value, int mode)
 {
     GONDON(parent)
     GONDON(value)
@@ -146,7 +159,10 @@ void Link(Tree_node_t *parent, const char *value, int mode)
 
     node->value = strdup(value);
     node->parent = parent;
+    node->hash = CalcHash_djb(node->value);
     node->root_dist = parent->root_dist + 1;
+    if (node->root_dist > tree->depth)
+        tree->depth = node->root_dist;
 }
 
 void DeleteTNT(Forest *tree, Tree_node_t *node)
@@ -215,16 +231,17 @@ Tree_node_t *Chitalochka_Str(Forest *tree, Tree_node_t *parent, FILE *read_file)
     GONDON(tree) GONDON(read_file)
     
     static char collocation[_word_len_] = "";
-    char symbol = fgetc(read_file);
+    int symbol = fgetc(read_file);
 
     if (symbol == '(') {
         Tree_node_t *node = NewTNT();
         node->parent = parent;
 
         (parent == NULL) ? : node->root_dist = parent->root_dist + 1;
-
+        (node->root_dist <= tree->depth) ? : tree->depth = node->root_dist;
         fscanf(read_file, "\"%[^\"]\"", collocation);
         node->value = strdup(collocation);
+        node->hash = CalcHash_djb(collocation);
         // printf("%p\n", node->value);
         node->left  = Chitalochka_Str(tree, node, read_file);
         node->right = Chitalochka_Str(tree, node, read_file);
@@ -356,8 +373,8 @@ void NodesCreator(Forest *tree, Tree_node_t *node, FILE *graph_file, size_t *ind
     //     fprintf(graph_file, "\t{rank = %zd; node_%p;}\n\n", node->root_dist, node);
     // }
     if (*index == 0) {
-        fprintf(graph_file, "\tnode_%p [label = \"{{%s?} | {%s | %s}}\"];\n",
-                node, node->value, (node->left) ? "yes" : "(nil)", (node->right) ? "no" : "(nil)");
+        fprintf(graph_file, "\tnode_%p [label = \"{{%s} | {%s | %s}}\"];\n",
+                node, node->value, (node->left) ? "да" : "(nil)", (node->right) ? "нет" : "(nil)");
         fprintf(graph_file, "\t{rank = %zd; node_%p;}\n\n", node->root_dist, node);
     }
     if (node->left) {
@@ -379,10 +396,10 @@ void CreateLeftNode(Forest *tree, Tree_node_t *node, FILE *graph_file, size_t *i
     GONDON(index)
 
     fprintf(graph_file,
-        "\tnode_%p [label = \"{{%s?} | {%s | %s}}\"];\n"
+        "\tnode_%p [label = \"{{%s} | {%s | %s}}\"];\n"
         "\t{rank = %zd; node_%p;}\n"
         "\tnode_%p -> node_%p [color = green];\n\n",
-        node->left, node->left->value, (node->left->left) ? "yes" : "(nil)", (node->left->right) ? "no" : "(nil)",
+        node->left, node->left->value, (node->left->left) ? "да" : "(nil)", (node->left->right) ? "нет" : "(nil)",
         node->left->root_dist, node->left, node, node->left
     );
 
@@ -411,10 +428,10 @@ void CreateRightNode(Forest *tree, Tree_node_t *node, FILE *graph_file, size_t *
     }
 
     fprintf(graph_file,
-        "\tnode_%p [label = \"{{%s?} | {%s | %s}}\"];\n"
+        "\tnode_%p [label = \"{{%s} | {%s | %s}}\"];\n"
         "\t{rank = %zd; node_%p;}\n"
         "\tnode_%p -> node_%p [color = red];\n\n",
-        node->right, node->right->value, (node->right->left) ? "yes" : "(nil)", (node->right->right) ? "no" : "(nil)",
+        node->right, node->right->value, (node->right->left) ? "да" : "(nil)", (node->right->right) ? "нет" : "(nil)",
         node->right->root_dist, node->right, node, node->right
     );
 }
@@ -464,7 +481,7 @@ void AddBackgroundPicture(FILE *file_html)
         "<body style =\"background-color: black; color: white;\">\n"
         // "background-image: url(\'/home/solo/Documents/GitHub/Doubly-Linked-List/kaneki_bubble_small.jpg\'); "
         // "background-size: cover; "
-        // "background-repeat: no-repeat;"
+        // "background-repeat: нет-repeat;"
         // "background-position: center; "
         // "background-attachment: fixed; "
         // "color: white;\">\n"

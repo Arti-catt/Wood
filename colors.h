@@ -1,6 +1,6 @@
 #define RED             "\033[31m"
 #define BLUE            "\033[35m"
-#define GREEN           "\033[1;32m"
+#define GREEN           "\033[32m"
 #define ORANGE_MASLO    "\033[1;34m"
 #define MASLO           "\033[1;37m"
 #define RED_F           "\033[41m"
